@@ -15,7 +15,7 @@ dwm_weather() {
     DATA=$(echo "$DATA" | sed 's/^\(.\)\(..\)\(..\)\(..\)/\1\4/')
     DATA=$(echo "$DATA" | sed 's/^\(.\)\(.*\)/\2 \1/')
 
-    export __DWM_BAR_WEATHER__=" | ${DATA}" 
+    export __DWM_BAR_WEATHER__="${DATA}  ~ " 
 }
 
 dwm_weather

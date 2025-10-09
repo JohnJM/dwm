@@ -1,20 +1,20 @@
 /* See LICENSE file for copyright and license details. */
 
 /* appearance */
-static const unsigned int borderpx = 2; /* border pixel of windows */
-static const unsigned int gappx    = 13; /* gaps between windows */
-static const unsigned int snap     = 13; /* snap pixel */
+static const unsigned int borderpx = 5; /* border pixel of windows */
+static const unsigned int gappx    = 5; /* gaps between windows */
+static const unsigned int snap     = 8; /* snap pixel */
 static const int swallowfloating   = 0; /* 1 means swallow floating windows by default */
 static const int showbar           = 1; /* 0 means no bar */
-static const int topbar            = 1;  /* 0 means bottom bar */
+static const int topbar            = 0;  /* 0 means bottom bar */
 static const int vertpad           = 0; /* vertical margin of bar */
 static const int sidepad           = 0; /* horizontal margin of bar */
-static const int horizpadbar       = 10; /* horizontal padding for statusbar */
-static const int vertpadbar        = 12;  /* vertical padding for statusbar */
+static const int horizpadbar       = 12; /* horizontal padding for statusbar */
+static const int vertpadbar        = 13;  /* vertical padding for statusbar */
 static const int monoclemode       = 2; /* automatically switch to tiled mode after opening 2 windows */
-
-static const char *fonts[]    = { "monospace:size=14","NotoColorEmoji:pixelsize=19:antialias=true:autohint=true"};
-static const char dmenufont[] = "monospace:size=14";
+//"Comic Mono:pixelsize=18:antialias=true:autohint=true",
+static const char *fonts[]    = { "Aa斯哈斯哈手写体,:pixelsize=25:antialias=true:autohint=true","NotoColorEmoji:pixelsize=21:antialias=true:autohint=true"};
+static const char dmenufont[] = "Comic Mono:size=15";
 static const char col_gray1[] = "#222222";
 static const char col_gray2[] = "#444444";
 static const char col_gray3[] = "#bbbbbb";
@@ -38,6 +38,7 @@ static const char *colors[][3] = {
 /* tagging */
 static const char *tags[] = {"一", "二", "三", "四", "五", "六", "七", "八"};
 
+
 static const Rule rules[] = {
     /* xprop(1):
      *	WM_CLASS(STRING) = instance, class
@@ -59,9 +60,9 @@ static const int lockfullscreen = 1; /* 1 will force focus on the fullscreen win
 #include "fibonacci.c"
 #include "tcl.c"
 static const Layout layouts[] = {
-    /* symbol     arrange function */
-    { "[检查]]",   monocle }, /* first entry is default */
-    { "[]=",      tile }, 
+    /* symbol     arrange function🐒 */
+    { "🐵",   monocle }, /* first entry is default */
+    { "🍌",      tile }, 
     { "><>",      NULL }, /* no layout function means floating behavior */
     { "[柱]",     tcl },
     { "[@]",      spiral },
@@ -89,7 +90,7 @@ static const char *termcmd[]  = { "st", NULL };
 static const char *scrotcmd[] = { "scrot", "-s", NULL };
 static const char *obsidian[] = { "obsidian", NULL };
 static const char *anki[]     = { "anki", NULL };
-static const char *librewolf[]     = { "librewolf", NULL };
+static const char *librewolf[]     = { "qutebrowser", NULL };
 static const char *overskride[]     = { "overskride", NULL };
 static const char *signalapp[]      = { "signal-desktop", NULL };
 static const char *discord[]     = { "discord", NULL };
@@ -105,11 +106,11 @@ static const Key keys[] = {
     { MODKEY,                        XK_e,      spawn,          {.v = overskride } },
     { MODKEY | ShiftMask,            XK_a,      spawn,          {.v = signalapp } },
     { MODKEY | ControlMask,          XK_a,      spawn,          {.v = discord } },
-    { MODKEY | ControlMask,          XK_s,      spawn,          SHCMD("strawberry -t") },
+    { MODKEY | ControlMask,          XK_s,      spawn,          SHCMD("cmus-remote --pause") },
     { MODKEY | ControlMask,          XK_Up,     spawn,          SHCMD("amixer -D pipewire sset Master 4%+") },
     { MODKEY | ControlMask,          XK_Down,   spawn,          SHCMD("amixer -D pipewire sset Master 4%-") },
-    { MODKEY | ControlMask,          XK_Right,  spawn,          SHCMD("strawberry -f") },
-    { MODKEY | ControlMask,          XK_Left,   spawn,          SHCMD("strawberry -r") },
+    { MODKEY | ControlMask,          XK_Right,  spawn,          SHCMD("cmus-remote --next") },
+    { MODKEY | ControlMask,          XK_Left,   spawn,          SHCMD("cmus-remote --prev") },
     { MODKEY,                        XK_g,      spawn,          SHCMD("~/dev/pinyin.sh") },
     { MODKEY | ShiftMask,            XK_g,      spawn,          SHCMD("~/dev/ask_chatgpt.sh") },
     { MODKEY | ControlMask,          XK_p,      spawn,          SHCMD("~/dev/mpvp.sh")},
