@@ -46,7 +46,7 @@ static const Rule rules[] = {
 	 */
 	/* class      instance  title            tags mask  isfloating  isterminal noswallow  monitor */
 	{ "Gimp",     NULL,     NULL,            0,         1,          0,         0,         -1 },
-	{ "Firefox",  NULL,     NULL,            1 << 8,    0,          0,         -1,        -1 },
+	{ "firefox",  NULL,     NULL,            1 << 8,    0,          0,         -1,        -1 },
 	{ "St",       NULL,     NULL,            0,         0,          1,         0,         -1 },
 	{ NULL,       NULL,    "Event Tester",   0,         0,          0,         1,         -1 }, /* xev */
 };
@@ -56,6 +56,7 @@ static const float mfact        = 0.65; /* factor of master area size [0.05..0.9
 static const int nmaster        = 1;    /* number of clients in master area */
 static const int resizehints    = 0; /* 1 means respect size hints in tiled resizals */
 static const int lockfullscreen = 1; /* 1 will force focus on the fullscreen window */
+static const int refreshrate = 120;  /* refresh rate (per second) for client move/resize */
 
 #include "fibonacci.c"
 #include "tcl.c"
@@ -84,7 +85,7 @@ static const Layout layouts[] = {
 #define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }
 
 /* commands */
-static char dmenumon[2]       = "0"; /* component of dmenucmd, manipulated in spawn() */
+static char dmenumon[8]; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb",  col_dark, "-nf",  col_light, "-sb", col_accent_active, "-sf", col_dark, NULL };
 static const char *termcmd[]  = { "st", NULL };
 static const char *scrotcmd[] = { "scrot", "-s", NULL };
