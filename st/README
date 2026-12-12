@@ -1,0 +1,84 @@
+st - simple terminal
+--------------------
+st is a simple terminal emulator for X which sucks less.
+
+
+Requirements
+------------
+In order to build st you need the Xlib header files, plus the Xft,
+fontconfig, freetype2 and harfbuzz development files.
+
+The helper scripts use dmenu (st-urlhandler, st-copyout) and xclip
+(st-copyout).
+
+
+Installation
+------------
+Edit config.mk to match your local setup (st is installed into
+the /usr/local namespace by default).
+
+On OpenBSD, remove -lrt from LIBS in config.mk before compiling.
+
+Afterwards enter the following command to build and install st (if
+necessary as root):
+
+    make clean install
+
+
+Running st
+----------
+If you did not install st with make clean install, you must compile
+the st terminfo entry with the following command:
+
+    tic -sx st.info
+
+See the man page for additional details.
+
+
+Patches
+-------
+This build includes the following patches on top of st 0.9.3:
+
+    alpha, boxdraw, drag-n-drop, externalpipe, font2, ligatures,
+    scrollback, xresources
+
+
+Key bindings
+------------
+    alt-l                   follow a url (via dmenu)
+    alt-y                   copy a url (via dmenu)
+    alt-o                   copy the output of a command (via dmenu)
+    alt-k / alt-j           scroll up / down one line
+    alt-up / alt-down       scroll up / down one line
+    alt-u / alt-d           scroll up / down one page
+    alt-pgup / alt-pgdn     scroll up / down one page
+    shift-mouse wheel       scroll
+    alt-shift-k / alt-shift-j
+    alt-shift-up / alt-shift-down
+    alt-shift-pgup / alt-shift-pgdn
+                            increase / decrease font size
+    alt-shift-u / alt-shift-d
+                            increase / decrease font size by 2
+    alt-shift-home          reset font size
+    alt-a / alt-s           increase / decrease opacity
+    alt-c, alt-shift-c      copy
+    alt-v, alt-shift-v,
+    shift-insert            paste
+
+Dropping files onto the window types their paths at the cursor, with
+special characters escaped.
+
+
+Xresources
+----------
+Colors, alpha, borderpx and other settings can be set from
+~/.Xresources or ~/.Xdefaults (load them with xrdb); the font is set
+in config.h only. See the example Xdefaults file.
+Colors set by pywal take priority over Xresources, which take
+priority over the gruvbox defaults in config.h. Transparency requires
+a running compositor.
+
+
+Credits
+-------
+Based on Aurélien APTEL <aurelien dot aptel at gmail dot com> bt source code.
