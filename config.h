@@ -44,11 +44,13 @@ static const Rule rules[] = {
 	 *	WM_CLASS(STRING) = instance, class
 	 *	WM_NAME(STRING) = title
 	 */
-	/* class      instance  title            tags mask  isfloating  isterminal noswallow  monitor */
-	{ "Gimp",     NULL,     NULL,            0,         1,          0,         0,         -1 },
-	{ "firefox",  NULL,     NULL,            1 << 8,    0,          0,         -1,        -1 },
-	{ "St",       NULL,     NULL,            0,         0,          1,         0,         -1 },
-	{ NULL,       NULL,    "Event Tester",   0,         0,          0,         1,         -1 }, /* xev */
+	/* class      instance  title            tags mask  isfloating  isterminal noswallow  monitor  scratch key */
+	{ "Gimp",     NULL,     NULL,            0,         1,          0,         0,         -1,      0   },
+	{ "firefox",  NULL,     NULL,            1 << 8,    0,          0,         -1,        -1,      0   },
+	{ "St",       NULL,     NULL,            0,         0,          1,         0,         -1,      0   },
+	{ NULL,       NULL,    "Event Tester",   0,         0,          0,         1,         -1,      0   }, /* xev */
+	/* scratchpads: keep these after the "St" rule, a later matching rule overrides isfloating */
+	{ NULL,       NULL,    "scratchpad",     0,         1,          1,         0,         -1,     's'  },
 };
 
 /* layout(s) */
@@ -88,6 +90,8 @@ static const Layout layouts[] = {
 static char dmenumon[8]; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb",  col_dark, "-nf",  col_light, "-sb", col_accent_active, "-sf", col_dark, NULL };
 static const char *termcmd[]  = { "st", NULL };
+/* first arg only serves to match against the scratch key in rules */
+static const char *scratchpadcmd[] = { "s", "st", "-t", "scratchpad", NULL };
 static const char *scrotcmd[] = { "scrot", "-s", NULL };
 static const char *obsidian[] = { "obsidian", NULL };
 static const char *anki[]     = { "anki", NULL };
@@ -118,6 +122,7 @@ static const Key keys[] = {
 	{ MODKEY,                        XK_y,      togglesticky,   {0} },
 	{ MODKEY,                        XK_p,      spawn,          {.v = dmenucmd } },
 	{ MODKEY | ShiftMask,            XK_Return, spawn,          {.v = termcmd } },
+	{ MODKEY,                        XK_grave,  togglescratch,  {.v = scratchpadcmd } },
 	{ MODKEY,                        XK_b,      togglebar,      {0} },
 	{ MODKEY,                        XK_j,      focusstack,     {.i = +1} },
 	{ MODKEY,                        XK_k,      focusstack,     {.i = -1} },
