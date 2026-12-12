@@ -94,7 +94,6 @@ static const char *termcmd[]  = { "st", NULL };
 static const char *scratchpadcmd[] = { "s", "st", "-t", "scratchpad", NULL };
 static const char *scrotcmd[] = { "scrot", "-s", NULL };
 static const char *obsidian[] = { "obsidian", NULL };
-static const char *anki[]     = { "anki", NULL };
 static const char *librewolf[]     = { "qutebrowser", NULL };
 static const char *overskride[]     = { "overskride", NULL };
 static const char *signalapp[]      = { "signal-desktop", NULL };
@@ -106,7 +105,6 @@ static const Key keys[] = {
 	{ WINDOWSKEY,                    XK_l,      spawn,          SHCMD("slock") },
 	{ MODKEY,                        XK_Print,  spawn,          {.v = scrotcmd } },
 	{ MODKEY | ControlMask,          XK_o,      spawn,          {.v = obsidian } },
-	{ MODKEY,                        XK_o,      spawn,          {.v = anki } },
 	{ MODKEY,                        XK_w,      spawn,          {.v = librewolf } },
 	{ MODKEY,                        XK_e,      spawn,          {.v = overskride } },
 	{ MODKEY | ShiftMask,            XK_a,      spawn,          {.v = signalapp } },
