@@ -21,24 +21,24 @@ static const char col_gray3[] = "#bbbbbb";
 static const char col_gray4[] = "#eeeeee";
 static const char col_cyan[] = "#16453e";
 static const char *colors[][3] = {
-    /*               fg         bg         border   */
-    [SchemeNorm] = { col_gray3, col_gray1, col_gray2 },
-    [SchemeSel]  = { col_gray4, col_cyan,  col_cyan },
+	/*               fg         bg         border   */
+	[SchemeNorm] = { col_gray3, col_gray1, col_gray2 },
+	[SchemeSel]  = { col_gray4, col_cyan,  col_cyan },
 };
 
 /* tagging */
 static const char *tags[] = {"〇", "一", "二", "三", "四", "五", "六"};
 
 static const Rule rules[] = {
-    /* xprop(1):
-     *	WM_CLASS(STRING) = instance, class
-     *	WM_NAME(STRING) = title
-     */
-    /* class      instance  title            tags mask  isfloating  isterminal noswallow  monitor */
-    { "Gimp",     NULL,     NULL,            0,         1,          0,         0,         -1 },
-    { "Firefox",  NULL,     NULL,            1 << 8,    0,          0,         -1,        -1 },
-    { "St",       NULL,     NULL,            0,         0,          1,         0,         -1 },
-    { NULL,       NULL,    "Event Tester",   0,         0,          0,         1,         -1 }, /* xev */
+	/* xprop(1):
+	 *	WM_CLASS(STRING) = instance, class
+	 *	WM_NAME(STRING) = title
+	 */
+	/* class      instance  title            tags mask  isfloating  isterminal noswallow  monitor */
+	{ "Gimp",     NULL,     NULL,            0,         1,          0,         0,         -1 },
+	{ "Firefox",  NULL,     NULL,            1 << 8,    0,          0,         -1,        -1 },
+	{ "St",       NULL,     NULL,            0,         0,          1,         0,         -1 },
+	{ NULL,       NULL,    "Event Tester",   0,         0,          0,         1,         -1 }, /* xev */
 };
 
 /* layout(s) */
@@ -50,13 +50,13 @@ static const int lockfullscreen = 1; /* 1 will force focus on the fullscreen win
 #include "fibonacci.c"
 #include "tcl.c"
 static const Layout layouts[] = {
-    /* symbol     arrange function */
-    { "[检查]]",   monocle }, /* first entry is default */
-    { "[]=",      tile }, 
-    { "><>",      NULL }, /* no layout function means floating behavior */
-    { "[柱]",     tcl },
-    { "[@]",      spiral },
-    { "[\\]",     dwindle },
+	/* symbol     arrange function */
+	{ "[检查]]",   monocle }, /* first entry is default */
+	{ "[]=",      tile }, 
+	{ "><>",      NULL }, /* no layout function means floating behavior */
+	{ "[柱]",     tcl },
+	{ "[@]",      spiral },
+	{ "[\\]",     dwindle },
 };
 
 /* key definitions */
@@ -80,69 +80,69 @@ static const char *termcmd[]  = { "st", NULL };
 static const char *scrotcmd[] = { "scrot", "-s", NULL };
 
 static const Key keys[] = {
-    /* modifier                      key        function        argument */
-    { MODKEY2,                       XK_l,      spawn,          {.v = slock } },
-    { MODKEY,                        XK_Print,  spawn,          {.v = scrotcmd } },
-    { MODKEY | ControlMask,          XK_s,      spawn,          SHCMD("strawberry -t") },
-    { MODKEY | ControlMask,          XK_Up,     spawn,          SHCMD("amixer -D pipewire sset Master 8%+") },
-    { MODKEY | ControlMask,          XK_Down,   spawn,          SHCMD("amixer -D pipewire sset Master 8%-") },
-    { MODKEY | ControlMask,          XK_Right,  spawn,          SHCMD("strawberry -f") },
-    { MODKEY | ControlMask,          XK_Left,   spawn,          SHCMD("strawberry -r") },
-    { MODKEY,                        XK_g,      spawn,          SHCMD("~/dev/pinyin.sh") },
-    { MODKEY,                        XK_y,      togglesticky,   {0} },
-    { MODKEY,                        XK_p,      spawn,          {.v = dmenucmd } },
-    { MODKEY | ShiftMask,            XK_Return, spawn,          {.v = termcmd } },
-    { MODKEY,                        XK_b,      togglebar,      {0} },
-    { MODKEY,                        XK_j,      focusstack,     {.i = +1} },
-    { MODKEY,                        XK_k,      focusstack,     {.i = -1} },
-    { MODKEY,                        XK_i,      incnmaster,     {.i = +1} },
-    { MODKEY,                        XK_d,      incnmaster,     {.i = -1} },
-    { MODKEY,                        XK_h,      setmfact,       {.f = -0.05} },
-    { MODKEY,                        XK_l,      setmfact,       {.f = +0.05} },
-    { MODKEY,                        XK_Return, zoom,           {0} },
-    { MODKEY,                        XK_Tab,    view,           {0} },
-    { MODKEY | ShiftMask,            XK_c,      killclient,     {0} },
-    { MODKEY,                        XK_m,      setlayout,      {.v = &layouts[0] } },
-    { MODKEY,                        XK_t,      setlayout,      {.v = &layouts[1] } },
-    { MODKEY,                        XK_f,      setlayout,      {.v = &layouts[2] } },
-    { MODKEY | ShiftMask,            XK_t,      setlayout,      {.v = &layouts[3] } },
-    { MODKEY,                        XK_r,      setlayout,      {.v = &layouts[4] } },
-    { MODKEY | ShiftMask,            XK_r,      setlayout,      {.v = &layouts[5] } },
-    { MODKEY,                        XK_space,  setlayout,      {0} },
-    { MODKEY | ShiftMask,            XK_space,  togglefloating, {0} },
-    { MODKEY | ShiftMask,            XK_f,      togglefullscr,  {0} },
-    { MODKEY,                        XK_0,      view,           {.ui = ~0} },
-    { MODKEY | ShiftMask,            XK_0,      tag,            {.ui = ~0} },
-    { MODKEY,                        XK_comma,  focusmon,       {.i = -1} },
-    { MODKEY,                        XK_period, focusmon,       {.i = +1} },
-    { MODKEY | ShiftMask,            XK_comma,  tagmon,         {.i = -1} },
-    { MODKEY | ShiftMask,            XK_period, tagmon,         {.i = +1} },
-    TAGKEYS(                         XK_1,                      0) 
-    TAGKEYS(                         XK_2,                      1)
-    TAGKEYS(                         XK_3,                      2)
-    TAGKEYS(                         XK_4,                      3)
-    TAGKEYS(                         XK_5,                      4)
-    TAGKEYS(                         XK_6,                      5)
-    TAGKEYS(                         XK_7,                      6)
-    TAGKEYS(                         XK_8,                      7)
-    TAGKEYS(                         XK_9,                      8)
-    { MODKEY | ShiftMask,            XK_q,      quit,           {0} },  
+	/* modifier                      key        function        argument */
+	{ MODKEY2,                       XK_l,      spawn,          {.v = slock } },
+	{ MODKEY,                        XK_Print,  spawn,          {.v = scrotcmd } },
+	{ MODKEY | ControlMask,          XK_s,      spawn,          SHCMD("strawberry -t") },
+	{ MODKEY | ControlMask,          XK_Up,     spawn,          SHCMD("amixer -D pipewire sset Master 8%+") },
+	{ MODKEY | ControlMask,          XK_Down,   spawn,          SHCMD("amixer -D pipewire sset Master 8%-") },
+	{ MODKEY | ControlMask,          XK_Right,  spawn,          SHCMD("strawberry -f") },
+	{ MODKEY | ControlMask,          XK_Left,   spawn,          SHCMD("strawberry -r") },
+	{ MODKEY,                        XK_g,      spawn,          SHCMD("~/dev/pinyin.sh") },
+	{ MODKEY,                        XK_y,      togglesticky,   {0} },
+	{ MODKEY,                        XK_p,      spawn,          {.v = dmenucmd } },
+	{ MODKEY | ShiftMask,            XK_Return, spawn,          {.v = termcmd } },
+	{ MODKEY,                        XK_b,      togglebar,      {0} },
+	{ MODKEY,                        XK_j,      focusstack,     {.i = +1} },
+	{ MODKEY,                        XK_k,      focusstack,     {.i = -1} },
+	{ MODKEY,                        XK_i,      incnmaster,     {.i = +1} },
+	{ MODKEY,                        XK_d,      incnmaster,     {.i = -1} },
+	{ MODKEY,                        XK_h,      setmfact,       {.f = -0.05} },
+	{ MODKEY,                        XK_l,      setmfact,       {.f = +0.05} },
+	{ MODKEY,                        XK_Return, zoom,           {0} },
+	{ MODKEY,                        XK_Tab,    view,           {0} },
+	{ MODKEY | ShiftMask,            XK_c,      killclient,     {0} },
+	{ MODKEY,                        XK_m,      setlayout,      {.v = &layouts[0] } },
+	{ MODKEY,                        XK_t,      setlayout,      {.v = &layouts[1] } },
+	{ MODKEY,                        XK_f,      setlayout,      {.v = &layouts[2] } },
+	{ MODKEY | ShiftMask,            XK_t,      setlayout,      {.v = &layouts[3] } },
+	{ MODKEY,                        XK_r,      setlayout,      {.v = &layouts[4] } },
+	{ MODKEY | ShiftMask,            XK_r,      setlayout,      {.v = &layouts[5] } },
+	{ MODKEY,                        XK_space,  setlayout,      {0} },
+	{ MODKEY | ShiftMask,            XK_space,  togglefloating, {0} },
+	{ MODKEY | ShiftMask,            XK_f,      togglefullscr,  {0} },
+	{ MODKEY,                        XK_0,      view,           {.ui = ~0} },
+	{ MODKEY | ShiftMask,            XK_0,      tag,            {.ui = ~0} },
+	{ MODKEY,                        XK_comma,  focusmon,       {.i = -1} },
+	{ MODKEY,                        XK_period, focusmon,       {.i = +1} },
+	{ MODKEY | ShiftMask,            XK_comma,  tagmon,         {.i = -1} },
+	{ MODKEY | ShiftMask,            XK_period, tagmon,         {.i = +1} },
+	TAGKEYS(                         XK_1,                      0) 
+	TAGKEYS(                         XK_2,                      1)
+	TAGKEYS(                         XK_3,                      2)
+	TAGKEYS(                         XK_4,                      3)
+	TAGKEYS(                         XK_5,                      4)
+	TAGKEYS(                         XK_6,                      5)
+	TAGKEYS(                         XK_7,                      6)
+	TAGKEYS(                         XK_8,                      7)
+	TAGKEYS(                         XK_9,                      8)
+	{ MODKEY | ShiftMask,            XK_q,      quit,           {0} },  
 };
 
 /* button definitions */
 /* click can be ClkTagBar, ClkLtSymbol, ClkStatusText, ClkWinTitle,
  * ClkClientWin, or ClkRootWin */
 static const Button buttons[] = {
-    /* click                 event mask      button          function            argument */
-    { ClkLtSymbol,           0,              Button1,        setlayout,          {0} },
-    { ClkLtSymbol,           0,              Button3,        setlayout,          {.v = &layouts[2]} },
-    { ClkWinTitle,           0,              Button2,        zoom,               {0} },
-    { ClkStatusText,         0,              Button2,        spawn,              {.v = termcmd} },
-    { ClkClientWin,          MODKEY,         Button1,        movemouse,          {0} },
-    { ClkClientWin,          MODKEY,         Button2,        togglefloating,     {0} },
-    { ClkClientWin,          MODKEY,         Button3,        resizemouse,        {0} },
-    { ClkTagBar,             0,              Button1,        view,               {0} },
-    { ClkTagBar,             0,              Button3,        toggleview,         {0} },
-    { ClkTagBar,             MODKEY,         Button1,        tag,                {0} },
-    { ClkTagBar,             MODKEY,         Button3,        toggletag,          {0} },
+	/* click                 event mask      button          function            argument */
+	{ ClkLtSymbol,           0,              Button1,        setlayout,          {0} },
+	{ ClkLtSymbol,           0,              Button3,        setlayout,          {.v = &layouts[2]} },
+	{ ClkWinTitle,           0,              Button2,        zoom,               {0} },
+	{ ClkStatusText,         0,              Button2,        spawn,              {.v = termcmd} },
+	{ ClkClientWin,          MODKEY,         Button1,        movemouse,          {0} },
+	{ ClkClientWin,          MODKEY,         Button2,        togglefloating,     {0} },
+	{ ClkClientWin,          MODKEY,         Button3,        resizemouse,        {0} },
+	{ ClkTagBar,             0,              Button1,        view,               {0} },
+	{ ClkTagBar,             0,              Button3,        toggleview,         {0} },
+	{ ClkTagBar,             MODKEY,         Button1,        tag,                {0} },
+	{ ClkTagBar,             MODKEY,         Button3,        toggletag,          {0} },
 };

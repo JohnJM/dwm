@@ -30,9 +30,9 @@ static const char col_accent_norm[] = "#a89984";
 
 
 static const char *colors[][3] = {
-    /*               fg         bg         border   */
-    [SchemeNorm] = { col_light, col_dark, col_accent_norm },
-    [SchemeSel]  = { col_dark, col_accent_norm,  col_accent_active },
+	/*               fg         bg         border   */
+	[SchemeNorm] = { col_light, col_dark, col_accent_norm },
+	[SchemeSel]  = { col_dark, col_accent_norm,  col_accent_active },
 };
 
 /* tagging */
@@ -40,15 +40,15 @@ static const char *tags[] = {"一", "二", "三", "四", "五", "六", "七", "�
 
 
 static const Rule rules[] = {
-    /* xprop(1):
-     *	WM_CLASS(STRING) = instance, class
-     *	WM_NAME(STRING) = title
-     */
-    /* class      instance  title            tags mask  isfloating  isterminal noswallow  monitor */
-    { "Gimp",     NULL,     NULL,            0,         1,          0,         0,         -1 },
-    { "Firefox",  NULL,     NULL,            1 << 8,    0,          0,         -1,        -1 },
-    { "St",       NULL,     NULL,            0,         0,          1,         0,         -1 },
-    { NULL,       NULL,    "Event Tester",   0,         0,          0,         1,         -1 }, /* xev */
+	/* xprop(1):
+	 *	WM_CLASS(STRING) = instance, class
+	 *	WM_NAME(STRING) = title
+	 */
+	/* class      instance  title            tags mask  isfloating  isterminal noswallow  monitor */
+	{ "Gimp",     NULL,     NULL,            0,         1,          0,         0,         -1 },
+	{ "Firefox",  NULL,     NULL,            1 << 8,    0,          0,         -1,        -1 },
+	{ "St",       NULL,     NULL,            0,         0,          1,         0,         -1 },
+	{ NULL,       NULL,    "Event Tester",   0,         0,          0,         1,         -1 }, /* xev */
 };
 
 /* layout(s) */
@@ -60,13 +60,13 @@ static const int lockfullscreen = 1; /* 1 will force focus on the fullscreen win
 #include "fibonacci.c"
 #include "tcl.c"
 static const Layout layouts[] = {
-    /* symbol     arrange function🐒 */
-    { "🐵",   monocle }, /* first entry is default */
-    { "🍌",      tile }, 
-    { "><>",      NULL }, /* no layout function means floating behavior */
-    { "[柱]",     tcl },
-    { "[@]",      spiral },
-    { "[\\]",     dwindle },
+	/* symbol     arrange function🐒 */
+	{ "🐵",   monocle }, /* first entry is default */
+	{ "🍌",      tile }, 
+	{ "><>",      NULL }, /* no layout function means floating behavior */
+	{ "[柱]",     tcl },
+	{ "[@]",      spiral },
+	{ "[\\]",     dwindle },
 };
 
 /* key definitions */
@@ -97,77 +97,77 @@ static const char *discord[]     = { "discord", NULL };
 
 
 static const Key keys[] = {
-    /* modifier                      key        function        argument */
-    { WINDOWSKEY,                    XK_l,      spawn,          SHCMD("slock") },
-    { MODKEY,                        XK_Print,  spawn,          {.v = scrotcmd } },
-    { MODKEY | ControlMask,          XK_o,      spawn,          {.v = obsidian } },
-    { MODKEY,                        XK_o,      spawn,          {.v = anki } },
-    { MODKEY,                        XK_w,      spawn,          {.v = librewolf } },
-    { MODKEY,                        XK_e,      spawn,          {.v = overskride } },
-    { MODKEY | ShiftMask,            XK_a,      spawn,          {.v = signalapp } },
-    { MODKEY | ControlMask,          XK_a,      spawn,          {.v = discord } },
-    { MODKEY | ControlMask,          XK_s,      spawn,          SHCMD("cmus-remote --pause") },
-    { MODKEY | ControlMask,          XK_Up,     spawn,          SHCMD("amixer -D pipewire sset Master 4%+") },
-    { MODKEY | ControlMask,          XK_Down,   spawn,          SHCMD("amixer -D pipewire sset Master 4%-") },
-    { MODKEY | ControlMask,          XK_Right,  spawn,          SHCMD("cmus-remote --next") },
-    { MODKEY | ControlMask,          XK_Left,   spawn,          SHCMD("cmus-remote --prev") },
-    { MODKEY,                        XK_g,      spawn,          SHCMD("~/dev/pinyin.sh") },
-    { MODKEY | ShiftMask,            XK_g,      spawn,          SHCMD("~/dev/ask_chatgpt.sh") },
-    { MODKEY | ControlMask,          XK_p,      spawn,          SHCMD("~/dev/mpvp.sh")},
-    { MODKEY,                        XK_y,      togglesticky,   {0} },
-    { MODKEY,                        XK_p,      spawn,          {.v = dmenucmd } },
-    { MODKEY | ShiftMask,            XK_Return, spawn,          {.v = termcmd } },
-    { MODKEY,                        XK_b,      togglebar,      {0} },
-    { MODKEY,                        XK_j,      focusstack,     {.i = +1} },
-    { MODKEY,                        XK_k,      focusstack,     {.i = -1} },
-    { MODKEY,                        XK_i,      incnmaster,     {.i = +1} },
-    { MODKEY,                        XK_d,      incnmaster,     {.i = -1} },
-    { MODKEY,                        XK_h,      setmfact,       {.f = -0.05} },
-    { MODKEY,                        XK_l,      setmfact,       {.f = +0.05} },
-    { MODKEY,                        XK_Return, zoom,           {0} },
-    { MODKEY,                        XK_Tab,    view,           {0} },
-    { MODKEY | ShiftMask,            XK_c,      killclient,     {0} },
-    { MODKEY,                        XK_m,      setlayout,      {.v = &layouts[0] } },
-    { MODKEY,                        XK_t,      setlayout,      {.v = &layouts[1] } },
-    { MODKEY,                        XK_f,      setlayout,      {.v = &layouts[2] } },
-    { MODKEY | ShiftMask,            XK_t,      setlayout,      {.v = &layouts[3] } },
-    { MODKEY,                        XK_r,      setlayout,      {.v = &layouts[4] } },
-    { MODKEY | ShiftMask,            XK_r,      setlayout,      {.v = &layouts[5] } },
-    { MODKEY,                        XK_space,  setlayout,      {0} },
-    { MODKEY | ShiftMask,            XK_space,  togglefloating, {0} },
-    { MODKEY | ShiftMask,            XK_f,      togglefullscr,  {0} },
-    { MODKEY,                        XK_0,      view,           {.ui = ~0} },
-    { MODKEY | ShiftMask,            XK_0,      tag,            {.ui = ~0} },
-    { MODKEY,                        XK_comma,  focusmon,       {.i = -1} },
-    { MODKEY,                        XK_period, focusmon,       {.i = +1} },
-    { MODKEY | ShiftMask,            XK_comma,  tagmon,         {.i = -1} },
-    { MODKEY | ShiftMask,            XK_period, tagmon,         {.i = +1} },
-    TAGKEYS(                         XK_1,                      0) 
-    TAGKEYS(                         XK_2,                      1)
-    TAGKEYS(                         XK_3,                      2)
-    TAGKEYS(                         XK_4,                      3)
-    TAGKEYS(                         XK_5,                      4)
-    TAGKEYS(                         XK_6,                      5)
-    TAGKEYS(                         XK_7,                      6)
-    TAGKEYS(                         XK_8,                      7)
-    TAGKEYS(                         XK_9,                      8)
-    { MODKEY | ShiftMask,            XK_q,      quit,           {0} },  
+	/* modifier                      key        function        argument */
+	{ WINDOWSKEY,                    XK_l,      spawn,          SHCMD("slock") },
+	{ MODKEY,                        XK_Print,  spawn,          {.v = scrotcmd } },
+	{ MODKEY | ControlMask,          XK_o,      spawn,          {.v = obsidian } },
+	{ MODKEY,                        XK_o,      spawn,          {.v = anki } },
+	{ MODKEY,                        XK_w,      spawn,          {.v = librewolf } },
+	{ MODKEY,                        XK_e,      spawn,          {.v = overskride } },
+	{ MODKEY | ShiftMask,            XK_a,      spawn,          {.v = signalapp } },
+	{ MODKEY | ControlMask,          XK_a,      spawn,          {.v = discord } },
+	{ MODKEY | ControlMask,          XK_s,      spawn,          SHCMD("cmus-remote --pause") },
+	{ MODKEY | ControlMask,          XK_Up,     spawn,          SHCMD("amixer -D pipewire sset Master 4%+") },
+	{ MODKEY | ControlMask,          XK_Down,   spawn,          SHCMD("amixer -D pipewire sset Master 4%-") },
+	{ MODKEY | ControlMask,          XK_Right,  spawn,          SHCMD("cmus-remote --next") },
+	{ MODKEY | ControlMask,          XK_Left,   spawn,          SHCMD("cmus-remote --prev") },
+	{ MODKEY,                        XK_g,      spawn,          SHCMD("~/dev/pinyin.sh") },
+	{ MODKEY | ShiftMask,            XK_g,      spawn,          SHCMD("~/dev/ask_chatgpt.sh") },
+	{ MODKEY | ControlMask,          XK_p,      spawn,          SHCMD("~/dev/mpvp.sh")},
+	{ MODKEY,                        XK_y,      togglesticky,   {0} },
+	{ MODKEY,                        XK_p,      spawn,          {.v = dmenucmd } },
+	{ MODKEY | ShiftMask,            XK_Return, spawn,          {.v = termcmd } },
+	{ MODKEY,                        XK_b,      togglebar,      {0} },
+	{ MODKEY,                        XK_j,      focusstack,     {.i = +1} },
+	{ MODKEY,                        XK_k,      focusstack,     {.i = -1} },
+	{ MODKEY,                        XK_i,      incnmaster,     {.i = +1} },
+	{ MODKEY,                        XK_d,      incnmaster,     {.i = -1} },
+	{ MODKEY,                        XK_h,      setmfact,       {.f = -0.05} },
+	{ MODKEY,                        XK_l,      setmfact,       {.f = +0.05} },
+	{ MODKEY,                        XK_Return, zoom,           {0} },
+	{ MODKEY,                        XK_Tab,    view,           {0} },
+	{ MODKEY | ShiftMask,            XK_c,      killclient,     {0} },
+	{ MODKEY,                        XK_m,      setlayout,      {.v = &layouts[0] } },
+	{ MODKEY,                        XK_t,      setlayout,      {.v = &layouts[1] } },
+	{ MODKEY,                        XK_f,      setlayout,      {.v = &layouts[2] } },
+	{ MODKEY | ShiftMask,            XK_t,      setlayout,      {.v = &layouts[3] } },
+	{ MODKEY,                        XK_r,      setlayout,      {.v = &layouts[4] } },
+	{ MODKEY | ShiftMask,            XK_r,      setlayout,      {.v = &layouts[5] } },
+	{ MODKEY,                        XK_space,  setlayout,      {0} },
+	{ MODKEY | ShiftMask,            XK_space,  togglefloating, {0} },
+	{ MODKEY | ShiftMask,            XK_f,      togglefullscr,  {0} },
+	{ MODKEY,                        XK_0,      view,           {.ui = ~0} },
+	{ MODKEY | ShiftMask,            XK_0,      tag,            {.ui = ~0} },
+	{ MODKEY,                        XK_comma,  focusmon,       {.i = -1} },
+	{ MODKEY,                        XK_period, focusmon,       {.i = +1} },
+	{ MODKEY | ShiftMask,            XK_comma,  tagmon,         {.i = -1} },
+	{ MODKEY | ShiftMask,            XK_period, tagmon,         {.i = +1} },
+	TAGKEYS(                         XK_1,                      0) 
+	TAGKEYS(                         XK_2,                      1)
+	TAGKEYS(                         XK_3,                      2)
+	TAGKEYS(                         XK_4,                      3)
+	TAGKEYS(                         XK_5,                      4)
+	TAGKEYS(                         XK_6,                      5)
+	TAGKEYS(                         XK_7,                      6)
+	TAGKEYS(                         XK_8,                      7)
+	TAGKEYS(                         XK_9,                      8)
+	{ MODKEY | ShiftMask,            XK_q,      quit,           {0} },  
 };
 
 /* button definitions */
 /* click can be ClkTagBar, ClkLtSymbol, ClkStatusText, ClkWinTitle,
  * ClkClientWin, or ClkRootWin */
 static const Button buttons[] = {
-    /* click                 event mask      button          function            argument */
-    { ClkLtSymbol,           0,              Button1,        setlayout,          {0} },
-    { ClkLtSymbol,           0,              Button3,        setlayout,          {.v = &layouts[2]} },
-    { ClkWinTitle,           0,              Button2,        zoom,               {0} },
-    { ClkStatusText,         0,              Button2,        spawn,              {.v = termcmd} },
-    { ClkClientWin,          MODKEY,         Button1,        movemouse,          {0} },
-    { ClkClientWin,          MODKEY,         Button2,        togglefloating,     {0} },
-    { ClkClientWin,          MODKEY,         Button3,        resizemouse,        {0} },
-    { ClkTagBar,             0,              Button1,        view,               {0} },
-    { ClkTagBar,             0,              Button3,        toggleview,         {0} },
-    { ClkTagBar,             MODKEY,         Button1,        tag,                {0} },
-    { ClkTagBar,             MODKEY,         Button3,        toggletag,          {0} },
+	/* click                 event mask      button          function            argument */
+	{ ClkLtSymbol,           0,              Button1,        setlayout,          {0} },
+	{ ClkLtSymbol,           0,              Button3,        setlayout,          {.v = &layouts[2]} },
+	{ ClkWinTitle,           0,              Button2,        zoom,               {0} },
+	{ ClkStatusText,         0,              Button2,        spawn,              {.v = termcmd} },
+	{ ClkClientWin,          MODKEY,         Button1,        movemouse,          {0} },
+	{ ClkClientWin,          MODKEY,         Button2,        togglefloating,     {0} },
+	{ ClkClientWin,          MODKEY,         Button3,        resizemouse,        {0} },
+	{ ClkTagBar,             0,              Button1,        view,               {0} },
+	{ ClkTagBar,             0,              Button3,        toggleview,         {0} },
+	{ ClkTagBar,             MODKEY,         Button1,        tag,                {0} },
+	{ ClkTagBar,             MODKEY,         Button3,        toggletag,          {0} },
 };
