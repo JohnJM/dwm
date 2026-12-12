@@ -422,17 +422,21 @@ arrange(Monitor *m)
 
 	for (Monitor *mon = (m ? m : mons); mon; mon = (m ? NULL : mon->next)) {
 		unsigned int n = visibleclientcount(mon);
+		int switched = 0;
 
 		/// all layouts need added here if they want to not be consumed by
 		/// autoswitch
+		/// switches mon, not selmon: windows can open on another monitor
 		if (!mon->manualswitch && mon->lt[mon->sellt]->arrange != tcl
 		&& mon->lt[mon->sellt]->arrange != spiral
 		&& mon->lt[mon->sellt]->arrange != dwindle
 		&& mon->lt[mon->sellt]->arrange != NULL) {
 			if (n >= monoclemode && mon->lt[mon->sellt]->arrange != tile) {
-				setlayout(&(Arg){.v = &layouts[1]});
+				mon->lt[mon->sellt] = &layouts[1];
+				switched = 1;
 			} else if (n < monoclemode && mon->lt[mon->sellt]->arrange == tile) {
-				setlayout(&(Arg){.v = &layouts[0]});
+				mon->lt[mon->sellt] = &layouts[0];
+				switched = 1;
 			}
 		}
 
@@ -441,6 +445,8 @@ arrange(Monitor *m)
 		}
 
 		arrangemon(mon);
+		if (switched)
+			drawbar(mon);
 		if (!m)
 			restack(mon);
 	}
